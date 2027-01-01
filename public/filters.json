@@ -1,0 +1,8 @@
+{
+    "filters" :[
+        {"name": "class", "values": ["1", "2", "3"]},
+        {"name": "allergens", "values": ["soy", "sesame", "milk", "shellfish", "tree-nut", "wheat", "egg"]},
+        {"name": "hazard type", "values": ["chemical", "allergen", "labeling", "foreign-material", "pathogen"]},
+        {"name": "agency", "values": ["FDA", "USDA"]}
+    ]
+}
