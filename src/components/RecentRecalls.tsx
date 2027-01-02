@@ -1,42 +1,54 @@
 import { useState, useEffect } from "react";
 import type { AllFilters, Product, Filter } from "../types";
+import FilterForm from "./FilterForm";
+import RecallProduct from "./RecallProduct";
 
 function RecentRecalls(){
-    const [filters, setFilters] = useState <Filter[] | null>(null);
-    const[error, setError] = useState<string | null>(null);
+    const [allRecalls, setAllRecalls] = useState<Product[] | null>(null);
+    const [error, setError] = useState<string | null>(null);
 
-    useEffect(()=>{
+    useEffect(() => {
         let ignore = false;
-        async function loadFilters(){
-            try{
-                let response = await fetch("/filters.json");
-                if (!response.ok) throw new Error("error loading filters");
+        async function loadRecalls(){ 
+            try {
+                let response = await fetch("https://dailyfoodrecalls.com/api/recalls-latest.json");
+                if (!response.ok) throw new Error("Error fetching food recall data");
                 if (!ignore){
-                    let temp:AllFilters = await response.json();
-                    setFilters(temp.filters);
+                    let recallData = await response.json();
+                    console.log(recallData);
+                    let temp: Product[] = (recallData.recalls ?? []).map((recall: any) => (
+                        {   
+                            recallDate: recall.recallInitiated, 
+                            agency: recall.agency, 
+                            productClass: recall.class, 
+                            brand: recall.brand, 
+                            company: recall.company,
+                            product: recall.product, 
+                            hazard: recall.hazard, 
+                            hazardType: recall.hazardType,
+                            allergens: recall.allergens, 
+                            reason: recall.reason, 
+                            whatToDo: recall.whatToDo 
+                        }
+                    ));
+                    console.log(temp);
+                    setAllRecalls(temp);
                 }
-            } catch (error: any){
+            } catch (error:any){
                 setError(error);
             }
         }
-        loadFilters();
-        return () => {ignore = true};
-    },[]);
+        loadRecalls();
+
+        return () => {ignore = true}
+    }, [])
 
     return (
         <>
-            {error ? <p>{error}</p> :
-                <form>
-                    {filters?.map((filter: Filter)=>(
-                        <select id = {filter.name} name = {filter.name}>
-                            {filter.values.map((value:string)=>(
-                                <option value = {value}>{value}</option>
-                            ))}
-                        </select>
-                    ))}
-                </form>
-            }
-            
+            <FilterForm />
+            {error ? <p>{error}</p> : allRecalls?.map((recall) => (
+                <RecallProduct key = {recall.company} recallDate={recall.recallDate} agency = {recall.agency} productClass = {recall.productClass} brand = {recall.brand} company = {recall.company} product = {recall.product} hazard = {recall.hazard} hazardType = {recall.hazardType} allergens = {recall.allergens} reason = {recall.reason} whatToDo = {recall.whatToDo} /> 
+            ))}
         </>
     )
 }

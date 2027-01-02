@@ -4,7 +4,7 @@ function RecallProduct({recallDate, agency, productClass, brand, company, produc
         <>
             <div>
                 <section>
-                    <h2>{agency}</h2>
+                    <h3>{agency}</h3>
                     <h3>Class: {productClass}</h3>
                     <h3>Recall Date: {recallDate}</h3>
                 </section>
@@ -13,7 +13,7 @@ function RecallProduct({recallDate, agency, productClass, brand, company, produc
                     <h3>Company: {company}</h3>
                 </section>
                 <section>
-                    <p>{product}</p>
+                    <p>Product(s): {product}</p>
                     <div>
                         <p>Hazard: {hazard}</p>
                         <p>Hazard Type: {hazardType}</p>
